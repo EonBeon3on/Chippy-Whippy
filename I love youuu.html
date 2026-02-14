@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Card 💖</title>
+<style>
+  body {
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #ffe6f0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .card-container {
+    perspective: 1000px;
+    width: 90vw;
+    max-width: 600px;
+    height: 400px;
+    z-index: 10;
+  }
+
+  .card {
+    width: 100%;
+    height: 100%;
+    border-radius: 2rem;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 1s;
+    position: relative;
+    z-index: 10;
+  }
+
+  .card.open {
+    transform: rotateY(180deg);
+  }
+
+  .front, .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 2rem;
+    backface-visibility: hidden;
+    text-align: center;
+    padding: 2rem;
+    box-sizing: border-box;
+  }
+
+  .front {
+    background: #ff3366;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+  }
+
+  .back {
+    background: #fff0f5;
+    color: #555;
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .back-inner {
+    overflow-y: auto;
+    text-align: left;
+    flex: 1;
+    padding-right: 1rem;
+  }
+
+  .back h1 {
+    color:#ff3399;
+    font-size:2rem;
+    margin-bottom:1rem;
+  }
+
+  .back p {
+    line-height:1.5;
+  }
+
+  /* Optional: scrollbar style */
+  .back-inner::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .back-inner::-webkit-scrollbar-thumb {
+    background-color: #ff99cc;
+    border-radius: 4px;
+  }
+
+  .back-inner::-webkit-scrollbar-track {
+    background: #ffe6f0;
+  }
+
+  /* Falling hearts style */
+  .heart {
+    position: absolute;
+    top: -50px;
+    pointer-events: none;
+    user-select: none;
+    font-size: 20px;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    z-index: 5;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card-container">
+  <div id="card" class="card">
+    <div class="front">
+      Click to Open Your Valentine ❤️
+    </div>
+    <div class="back">
+      <div class="back-inner" id="backInner">
+        <h1>Happy Valentine’s Day my love ❤️</h1>
+        <p>
+Happy Valentine’s Day my love. I know being long distance isn’t easy and sometimes it makes everything feel harder than it should, especially when we can’t just see each other or fix things with a hug. I know it’s difficult having to be far from me, and I know there are moments that probably hurt more than you tell me, like having to see your past move on while you’re still here trying with me from a distance. But even with the distance, my feelings for you have never felt distant. I need you to know that I truly care about you and about us, even if I don’t always show it in the best way. I know I can be stubborn sometimes or not communicate properly, and I understand how that can make you feel hurt or even weak, and I’m really sorry because that’s never what I want. I’m still learning how to love you better, especially from far away, and I’m trying to listen more, follow through instead of stalling, and show you through my actions that you matter to me. You are genuinely one of the most amazing people I know. You’re handsome, beautiful in the way you carry yourself, so cute without even trying, and there’s something about you that just makes me smile. I love the way you think, the way you talk, and the way you are. I’m grateful for every call, every message, every late night conversation we share. Even when we get upset, even when I say or suggest silly things out of frustration, I don’t want us to give up on each other. I’m sure we can work this out, no matter how long it takes. If it takes time, we’ll take time. If it takes patience, we’ll be patient. Because in the end, I believe we can be together properly, not just through screens but in real life too. No matter the distance, no matter the moods, I’m here and I care about you more than I always know how to show. I love you. ❤️
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const card = document.getElementById('card');
+const backInner = document.getElementById('backInner');
+
+card.addEventListener('click', () => {
+  card.classList.toggle('open');
+  if (card.classList.contains('open')) {
+    backInner.scrollTop = 0; // show top of message
+  }
+});
+
+// Falling hearts
+function createHearts() {
+  const colors = ['#ff3366','#ff6699','#ff99cc'];
+  for(let i=0; i<30; i++){
+    let heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = (20 + Math.random()*20) + 'px';
+    heart.style.animationDuration = (5 + Math.random()*5) + 's';
+    heart.style.animationDelay = Math.random() * 5 + 's';
+    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+    document.body.appendChild(heart);
+  }
+}
+
+createHearts();
+setInterval(createHearts, 5000); // continuous rain
+</script>
+
+</body>
+</html>
